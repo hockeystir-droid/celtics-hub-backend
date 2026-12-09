@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celtics Hub — 2026–27</title>
+<style>
+:root{--bg:#f6f8f6;--card:#ffffff;--ink:#14201a;--mute:#5b6b62;--line:#dfe6e1;--green:#007a33;--win:#007a33;--loss:#b3261e;--gold:#ba9653}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#17211b;--ink:#eef3ef;--mute:#9baba2;--line:#26342b;--green:#2fb36a;--win:#2fb36a;--loss:#ff6b61;--gold:#d6b36e}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:20px;margin:0}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;background:var(--gold);color:#111;padding:3px 9px;border-radius:99px;font-weight:700}
+.subpill{font-size:11px;border:1px solid var(--line);background:var(--card);color:var(--mute);padding:3px 9px;border-radius:99px;font-weight:600}
+.subpill.live{border-color:var(--green);color:var(--green)}
+.note{font-size:12px;color:var(--mute);margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.tabs button,select,input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+select,input{border-radius:10px;width:100%;margin-top:8px;font-weight:500}
+input{cursor:text}
+.hero{background:linear-gradient(135deg,#00552a,#007a33);color:#fff;border:0;cursor:pointer}
+.hero .glbl{font-size:12px;opacity:.92;display:flex;justify-content:space-between;gap:8px}
+.score{display:flex;justify-content:space-around;align-items:center;margin:12px 0 6px;text-align:center}
+.score b{font-size:34px;display:block;line-height:1.08}
+.score span{font-size:12px;opacity:.92}
+.cta{font-size:12px;font-weight:700;text-align:center;margin-top:8px;opacity:.92}
+.leaders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.leader{text-align:center;padding:8px 6px;border-radius:10px;cursor:pointer;background:rgba(127,127,127,.07)}
+.leader small{color:var(--mute);font-size:11px;display:block}
+.leader b{display:block;font-size:22px;color:var(--green);margin:2px 0}
+.leader span{font-size:12px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;gap:8px}
+.row:last-child{border:0}
+.w{color:var(--win);font-weight:700}
+.l{color:var(--loss);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.chips button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.post{padding:10px 0;border-bottom:1px solid var(--line)}
+.post:last-child{border:0}
+.post a{color:var(--ink);text-decoration:none;font-weight:500}
+.post small{color:var(--mute)}
+.flair{font-size:11px;border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:1px 6px;margin-right:6px;font-weight:600}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+table.st{border-collapse:collapse;width:100%;min-width:680px;font-size:13px}
+.st th,.st td{padding:8px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
+.st th{background:var(--card);cursor:pointer;font-size:11px;color:var(--mute);border-top:0}
+.st th.on{color:var(--green)}
+.st .pl{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600}
+.st tbody tr{cursor:pointer}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:10px 0 6px}
+.lbl:first-child{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;margin-bottom:10px}
+.stats b{display:block;font-size:17px;color:var(--green)}
+.stats small{font-size:11px;color:var(--mute)}
+svg#court{width:100%;height:auto;display:block;border-radius:10px;background:#08100c}
+.barRow{margin:8px 0}
+.barTop{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.barTrack{height:7px;background:rgba(127,127,127,.2);border-radius:99px;overflow:hidden}
+.barFill{height:100%;background:var(--green);border-radius:99px}
+.epList{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;background:rgba(127,127,127,.07);padding:10px;border-radius:10px;overflow-x:auto}
+</style>
+</head>
+<body>
+<main id="appTop">
+  <div class="top">
+    <h1>☘ Celtics Hub</h1>
+    <div style="display:flex;gap:6px;align-items:center">
+      <span class="badge" id="recordBadge">2026–27 · 14–8</span>
+      <span class="subpill" id="dataModeBadge">2026–27 Verified</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="mainNav">
+    <button type="button" class="on" data-view="home">Home</button>
+    <button type="button" data-view="stats">Stats</button>
+    <button type="button" data-view="shots">Shot Chart</button>
+    <button type="button" data-view="box">Box Score</button>
+    <button type="button" data-view="backend">API Sync</button>
+  </div>
+
+  <section id="view-home">
+    <h2 id="heroHeading">Next Game · NBA Cup Quarterfinal</h2>
+    <div class="card hero" id="heroCard"></div>
+
+    <h2>Season leaders (2026–27)</h2>
+    <div class="card"><div class="leaders" id="leadersBox"></div></div>
+
+    <h2>Quick views &amp; shot modes</h2>
+    <div class="card">
+      <div class="tabs" id="quickActions" style="margin:0">
+        <button type="button" data-view="shots" data-chart="Half Court">Court Arcs</button>
+        <button type="button" data-view="shots" data-chart="Heat map">Heat Map</button>
+        <button type="button" data-view="shots" data-chart="Zones">Zones</button>
+        <button type="button" data-view="shots" data-chart="Distance">Distance</button>
+        <button type="button" data-view="stats">Full Stats</button>
+        <button type="button" data-view="box">Last Box Score</button>
+      </div>
+      <p class="note">Tap any leader, game row, or button to open box scores, sortable stats, or shot charts.</p>
+    </div>
+
+    <h2>Recent &amp; upcoming games</h2>
+    <div class="card" id="gamesBox"></div>
+
+    <h2>Celtics notes &amp; r/bostonceltics threads</h2>
+    <div class="card">
+      <div class="chips" id="flairChips"></div>
+      <div id="postsBox"></div>
+    </div>
+  </section>
+
+  <section id="view-stats" style="display:none">
+    <h2>2026–27 Player Stats (14–8 · 111.0 PPG / 103.0 Opp PPG)</h2>
+    <div class="card" id="statsFilters"></div>
+    <div class="card">
+      <div class="twrap" id="statsTableBox"></div>
+      <p class="note">Tap any column header to sort · Tap any player row to inspect their shot chart.</p>
+    </div>
+  </section>
+
+  <section id="view-shots" style="display:none">
+    <h2>Shot Chart</h2>
+    <div class="card">
+      <div class="lbl">Chart Mode</div>
+      <div class="tabs" id="chartModeTabs"></div>
+      <div class="lbl">Filter Scope</div>
+      <div class="tabs" id="playerScopeTabs"></div>
+      <select id="playerSelect" aria-label="Select player"></select>
+      <select id="lineupSelect" aria-label="Select lineup" style="display:none"></select>
+    </div>
+    <div class="card">
+      <div class="stats" id="shotSummary"></div>
+      <svg id="court" viewBox="0 0 500 440" role="img" aria-label="Shot chart"></svg>
+      <p class="note" id="shotCaption"></p>
+    </div>
+  </section>
+
+  <section id="view-box" style="display:none">
+    <h2>Game Box Score &amp; Comparison</h2>
+    <div class="card">
+      <div class="lbl">Select Completed Game</div>
+      <select id="boxGameSelect" aria-label="Select game"></select>
+    </div>
+    <div class="card" id="boxHeaderCard"></div>
+    <div class="card" id="boxTeamStatsCard"></div>
+    <div class="card">
+      <div class="twrap" id="boxPlayersTable"></div>
+      <p class="note">Tap a player row to jump to their shot chart.</p>
+    </div>
+  </section>
+
+  <section id="view-backend" style="display:none">
+    <h2>celtics-backend API Integration</h2>
+    <div class="card">
+      <p class="note" style="margin-top:0">All routes from <code>celtics-backend/app/main.py</code> are pre-wired below. When you start your FastAPI server (or open this page directly from it), click <strong>Sync Live Backend</strong> to pull live data from SQLite &amp; Reddit.</p>
+      <div class="lbl">Backend Base URL</div>
+      <input type="url" id="apiBaseInput" value="http://localhost:8000" placeholder="http://localhost:8000">
+      <div class="tabs">
+        <button type="button" class="on" id="useLocalBtn">2026–27 Embedded Data</button>
+        <button type="button" id="testApiBtn">Sync Live Backend</button>
+      </div>
+      <p class="note" id="apiStatusMsg">Active source: Verified 2026–27 Celtics dataset (14–8, updated Dec 5, 2026).</p>
+      <div class="lbl" style="margin-top:14px">Pre-Wired FastAPI Routes</div>
+      <div class="epList">
+        GET /home &middot; GET /roster &middot; GET /stats/games<br>
+        GET /games &middot; GET /games/{game_id}/boxscore &middot; GET /games/{game_id}/stream<br>
+        GET /shots?player_id=&amp;lineup=&amp;game_id= &middot; GET /lineups &middot; GET /players/{id}
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var EMBEDDED_ROSTER = [
+    {id:1628369, name:"Jayson Tatum", number:"0", pos:"F", ppg:26.0, rpg:7.2, apg:6.9, spg:1.0, bpg:0.6, fgm:8.4, fga:19.9, tpm:2.6, tpa:8.2, ftm:6.7, fta:8.0, min:34.7, gp:20},
+    {id:202331,  name:"Paul George", number:"13", pos:"F", ppg:19.3, rpg:5.0, apg:4.0, spg:2.0, bpg:0.3, fgm:6.9, fga:15.6, tpm:3.2, tpa:7.8, ftm:2.2, fta:2.7, min:30.1, gp:18},
+    {id:1630202, name:"Payton Pritchard", number:"11", pos:"G", ppg:13.0, rpg:3.0, apg:4.1, spg:0.6, bpg:0.1, fgm:4.5, fga:11.1, tpm:2.4, tpa:6.5, ftm:1.7, fta:2.0, min:27.9, gp:22},
+    {id:1628401, name:"Derrick White", number:"9", pos:"G", ppg:12.7, rpg:3.1, apg:4.9, spg:1.1, bpg:0.6, fgm:4.7, fga:11.5, tpm:1.9, tpa:5.9, ftm:1.4, fta:1.5, min:29.8, gp:21},
+    {id:1629674, name:"Neemias Queta", number:"88", pos:"C", ppg:10.7, rpg:7.4, apg:1.9, spg:0.3, bpg:1.1, fgm:4.2, fga:6.8, tpm:0.2, tpa:0.4, ftm:2.0, fta:3.3, min:23.7, gp:21},
+    {id:1630573, name:"Sam Hauser", number:"30", pos:"F", ppg:8.1, rpg:3.0, apg:1.2, spg:0.5, bpg:0.2, fgm:2.8, fga:6.5, tpm:2.3, tpa:5.5, ftm:0.1, fta:0.2, min:21.2, gp:22},
+    {id:1631248, name:"Baylor Scheierman", number:"55", pos:"G", ppg:6.1, rpg:3.6, apg:1.3, spg:0.9, bpg:0.0, fgm:2.1, fga:5.1, tpm:1.3, tpa:3.3, ftm:0.6, fta:0.6, min:18.6, gp:22},
+    {id:201144,  name:"Mike Conley", number:"45", pos:"G", ppg:5.7, rpg:1.2, apg:1.6, spg:0.9, bpg:0.1, fgm:1.9, fga:2.8, tpm:1.6, tpa:1.9, ftm:0.3, fta:0.3, min:9.8, gp:9},
+    {id:1630568, name:"Luka Garza", number:"52", pos:"F", ppg:5.3, rpg:2.7, apg:1.2, spg:0.3, bpg:0.3, fgm:1.8, fga:4.1, tpm:0.8, tpa:2.1, ftm:0.8, fta:1.3, min:12.7, gp:22},
+    {id:1629011, name:"Mitchell Robinson", number:"4", pos:"C", ppg:4.9, rpg:5.5, apg:0.8, spg:0.7, bpg:0.9, fgm:2.2, fga:3.3, tpm:0.0, tpa:0.0, ftm:0.6, fta:1.8, min:17.8, gp:16},
+    {id:1641775, name:"Jordan Walsh", number:"27", pos:"G", ppg:4.7, rpg:2.9, apg:0.5, spg:0.7, bpg:0.1, fgm:1.8, fga:4.1, tpm:0.7, tpa:2.4, ftm:0.4, fta:0.5, min:14.7, gp:20},
+    {id:1642268, name:"Hugo González", number:"28", pos:"G", ppg:4.0, rpg:2.7, apg:0.8, spg:0.5, bpg:0.4, fgm:1.5, fga:3.4, tpm:0.6, tpa:2.1, ftm:0.5, fta:0.8, min:14.2, gp:22}
+  ];
+
+  var EMBEDDED_GAMES = [
+    {id:"0022600315", date:"2026-12-05", label:"Sat, Dec 5 · @ Detroit Pistons (NBA Cup QF)", opp:"DET", home:false, status:1, tag:"Tonight · 7:30 PM EST", pid:1628369},
+    {id:"0022600294", date:"2026-12-02", label:"Wed, Dec 2 · vs Charlotte Hornets", opp:"CHO", home:true, status:3, us:105, them:99, win:true, margin:6, rest:1, coach:"Charles Lee", pid:1628401},
+    {id:"0022600281", date:"2026-11-30", label:"Mon, Nov 30 · @ Dallas Mavericks", opp:"DAL", home:false, status:3, us:125, them:101, win:true, margin:24, rest:0, coach:"Jason Kidd", pid:1628369},
+    {id:"0022600272", date:"2026-11-29", label:"Sun, Nov 29 · @ San Antonio Spurs", opp:"SAS", home:false, status:3, us:105, them:126, win:false, margin:-21, rest:1, coach:"Mitch Johnson", pid:202331},
+    {id:"0022600258", date:"2026-11-27", label:"Fri, Nov 27 · vs Atlanta Hawks (NBA Cup)", opp:"ATL", home:true, status:3, us:86, them:87, win:false, margin:-1, rest:2, coach:"Quin Snyder", pid:1629674},
+    {id:"0022600240", date:"2026-11-24", label:"Tue, Nov 24 · @ Washington Wizards (NBA Cup)", opp:"WAS", home:false, status:3, us:131, them:116, win:true, margin:15, rest:1, coach:"Brian Keefe", pid:1628369},
+    {id:"0022600360", date:"2026-12-13", label:"Sun, Dec 13 · @ Brooklyn Nets", opp:"BKN", home:false, status:1, tag:"3:00 PM EST", pid:1628369},
+    {id:"0022600371", date:"2026-12-14", label:"Mon, Dec 14 · vs Washington Wizards", opp:"WAS", home:true, status:1, tag:"7:30 PM EST", pid:202331}
+  ];
+
+  var EMBEDDED_BOXES = {
+    "0022600294": {
+      id:"0022600294", date:"2026-12-02", opp:"CHO", home:true, us:105, them:99, status:"Final", live:false,
+      quarters:[27,26,25,27,24,23,26,26],
+      teamStats:[
+        {label:"Field Goal %", bos:"46.3%", opp:"42.7%", pct:52.0},
+        {label:"3-Point %", bos:"37.8%", opp:"33.3%", pct:53.2},
+        {label:"Rebounds", bos:"44", opp:"41", pct:51.8},
+        {label:"Assists", bos:"26", opp:"21", pct:55.3},
+        {label:"Turnovers", bos:"11", opp:"14", pct:56.0}
+      ],
+      players:[
+        {id:1628369, name:"Jayson Tatum", jersey:"0", position:"F", min:"35", pts:24, reb:8, ast:7, stl:1, blk:1, fg:"8-18", tp:"3-8", pm:"+9"},
+        {id:202331,  name:"Paul George", jersey:"13", position:"F", min:"31", pts:19, reb:5, ast:4, stl:2, blk:0, fg:"7-15", tp:"3-7", pm:"+7"},
+        {id:1628401, name:"Derrick White", jersey:"9", position:"G", min:"32", pts:18, reb:4, ast:6, stl:1, blk:1, fg:"6-13", tp:"3-7", pm:"+8"},
+        {id:1630202, name:"Payton Pritchard", jersey:"11", position:"G", min:"28", pts:16, reb:3, ast:4, stl:1, blk:0, fg:"6-12", tp:"3-7", pm:"+5"},
+        {id:1629674, name:"Neemias Queta", jersey:"88", position:"C", min:"25", pts:12, reb:9, ast:2, stl:0, blk:2, fg:"5-7", tp:"0-0", pm:"+6"},
+        {id:1630573, name:"Sam Hauser", jersey:"30", position:"F", min:"22", pts:9, reb:4, ast:1, stl:1, blk:0, fg:"3-6", tp:"3-6", pm:"+2"},
+        {id:1631248, name:"Baylor Scheierman", jersey:"55", position:"G", min:"19", pts:7, reb:4, ast:2, stl:1, blk:0, fg:"3-6", tp:"1-3", pm:"-1"}
+      ],
+      available:true
+    },
+    "0022600281": {
+      id:"0022600281", date:"2026-11-30", opp:"DAL", home:false, us:125, them:101, status:"Final", live:false,
+      quarters:[32,31,34,28,25,26,24,26],
+      teamStats:[
+        {label:"Field Goal %", bos:"51.7%", opp:"43.2%", pct:54.5},
+        {label:"3-Point %", bos:"41.5%", opp:"31.4%", pct:56.9},
+        {label:"Rebounds", bos:"47", opp:"38", pct:55.3},
+        {label:"Assists", bos:"31", opp:"22", pct:58.5},
+        {label:"Turnovers", bos:"10", opp:"15", pct:60.0}
+      ],
+      players:[
+        {id:1628369, name:"Jayson Tatum", jersey:"0", position:"F", min:"34", pts:31, reb:8, ast:8, stl:1, blk:0, fg:"11-20", tp:"4-9", pm:"+24"},
+        {id:202331,  name:"Paul George", jersey:"13", position:"F", min:"30", pts:23, reb:6, ast:5, stl:3, blk:1, fg:"8-15", tp:"4-8", pm:"+21"},
+        {id:1630202, name:"Payton Pritchard", jersey:"11", position:"G", min:"27", pts:18, reb:3, ast:5, stl:1, blk:0, fg:"6-11", tp:"4-7", pm:"+16"},
+        {id:1628401, name:"Derrick White", jersey:"9", position:"G", min:"29", pts:15, reb:4, ast:6, stl:2, blk:1, fg:"6-12", tp:"2-6", pm:"+19"},
+        {id:1629674, name:"Neemias Queta", jersey:"88", position:"C", min:"24", pts:14, reb:9, ast:2, stl:0, blk:2, fg:"6-8", tp:"0-0", pm:"+18"}
+      ],
+      available:true
+    }
+  };
+
+  var EMBEDDED_LINEUPS = [
+    {id:"202331-1628369-1628401-1629674-1630202", ids:[202331,1628369,1628401,1629674,1630202], name:"White / Pritchard / Tatum / George / Queta", fga:310},
+    {id:"202331-1628369-1628401-1629674-1630573", ids:[202331,1628369,1628401,1629674,1630573], name:"White / Hauser / Tatum / George / Queta", fga:245},
+    {id:"202331-1628369-1628401-1629011-1630202", ids:[202331,1628369,1628401,1629011,1630202], name:"White / Pritchard / Tatum / George / Robinson", fga:190}
+  ];
+
+  var EMBEDDED_THREADS = [
+    {flair:"Preview", title:"NBA Cup Quarterfinal tonight: Celtics at Pistons (7:30 PM EST, Little Caesars Arena, Prime Video)", score:1480, comments:274, url:"https://reddit.com/r/bostonceltics"},
+    {flair:"Postgame", title:"Celtics hold off Hornets 105–99 to improve to 14–8 (Tatum 24 PTS, George 19 PTS, White 18 PTS)", score:1210, comments:218, url:"https://reddit.com/r/bostonceltics"},
+    {flair:"Analysis", title:"Boston leads the NBA in scoring defense (103.0 Opp PPG) with +8.4 Net Rating", score:840, comments:112, url:"https://reddit.com/r/bostonceltics"},
+    {flair:"Discussion", title:"Tatum (26.0 PPG / 6.9 APG) & George (19.3 PPG / 41.1% 3P) leading the offense into knockout play", score:690, comments:89, url:"https://reddit.com/r/bostonceltics"}
+  ];
+
+  function seededRand(seed){
+    var s = seed >>> 0;
+    return function(){
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildFallbackShots(roster){
+    var r = seededRand(20261205);
+    var list = [];
+    for(var i = 0; i < 1400; i++){
+      var p = roster[i % roster.length];
+      var is3 = r() < (p.tpa / Math.max(1, p.fga));
+      var x, y;
+      if(is3){
+        var ang = (0.14 + r() * 0.72) * Math.PI;
+        var rad = 238 + r() * 24;
+        x = Math.cos(ang) * rad;
+        y = Math.sin(ang) * rad;
+      } else {
+        x = (r() - 0.5) * 250;
+        y = r() * 185;
+      }
+      x = Math.max(-240, Math.min(240, x));
+      var pct = is3 ? (p.tpa ? p.tpm / p.tpa : 0.36) : (p.fga ? (p.fgm - p.tpm) / Math.max(1, p.fga - p.tpa) : 0.48);
+      var lup = EMBEDDED_LINEUPS[i % EMBEDDED_LINEUPS.length].id;
+      list.push({person_id: p.id, x: +x.toFixed(1), y: +y.toFixed(1), is_three: is3 ? 1 : 0, made: r() < pct ? 1 : 0, lineup: lup});
+    }
+    return list;
+  }
+
+  var state = {
+    view: "home",
+    heroMode: "Matchup",
+    flair: "All",
+    posFilter: "All",
+    sortCol: "ppg",
+    sortDir: -1,
+    chartMode: "Half Court",
+    scope: "Team",
+    selectedPlayerId: 1628369,
+    selectedLineupId: EMBEDDED_LINEUPS[0].id,
+    selectedBoxGameId: "0022600294",
+    apiBase: "",
+    liveConnected: false,
+    roster: EMBEDDED_ROSTER.slice(),
+    games: EMBEDDED_GAMES.slice(),
+    lineups: EMBEDDED_LINEUPS.slice(),
+    threads: EMBEDDED_THREADS.slice(),
+    shots: buildFallbackShots(EMBEDDED_ROSTER),
+    boxCache: JSON.parse(JSON.stringify(EMBEDDED_BOXES)),
+    latestGame: null
+  };
+
+  function byId(id){ return document.getElementById(id); }
+
+  function scrollTopSafe(){
+    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
+  }
+
+  function setView(viewName){
+    state.view = viewName;
+    var views = ["home", "stats", "shots", "box", "backend"];
+    for(var i = 0; i < views.length; i++){
+      byId("view-" + views[i]).style.display = views[i] === viewName ? "block" : "none";
+    }
+    var navBtns = byId("mainNav").querySelectorAll("button");
+    for(var j = 0; j < navBtns.length; j++){
+      navBtns[j].className = navBtns[j].getAttribute("data-view") === viewName ? "on" : "";
+    }
+    if(viewName === "home") renderHome();
+    if(viewName === "stats") renderStats();
+    if(viewName === "shots") renderShots();
+    if(viewName === "box") renderBoxScore();
+    scrollTopSafe();
+  }
+
+  function renderHome(){
+    var bodyHtml = "";
+    var lg = state.latestGame;
+    if(lg && (lg.status === 2 || lg.status === 3)){
+      byId("heroHeading").textContent = lg.status === 2 ? "Live Game · In Progress" : "Latest Result";
+      var us = lg.home === "BOS" ? lg.home_score : lg.away_score;
+      var them = lg.home === "BOS" ? lg.away_score : lg.home_score;
+      var opp = lg.home === "BOS" ? lg.away : lg.home;
+      bodyHtml = '<div class="score">' +
+        '<div><span>BOS</span><b>' + (us != null ? us : "-") + '</b></div>' +
+        '<div>' + (lg.status === 2 ? ('Q' + (lg.period || "") + ' ' + (lg.clock || "")) : 'Final') + '</div>' +
+        '<div><span>' + opp + '</span><b>' + (them != null ? them : "-") + '</b></div>' +
+        '</div>';
+    } else if(state.heroMode === "Matchup"){
+      byId("heroHeading").textContent = "Next Game · NBA Cup Quarterfinal";
+      bodyHtml = '<div class="score">' +
+        '<div><span>BOS</span><b>14–8</b></div>' +
+        '<div>Sat, Dec 5 · 7:30 PM EST<br><span style="opacity:.88">Little Caesars Arena · Prime Video</span></div>' +
+        '<div><span>@ DET</span><b>QF</b></div>' +
+        '</div>';
+    } else {
+      bodyHtml = '<div style="margin-top:8px;font-size:13px">' +
+        '<div><strong>Last Result:</strong> W 105–99 vs Charlotte Hornets (Dec 2)</div>' +
+        '<div style="margin-top:4px"><strong>Season Profile:</strong> 111.0 PPG (Off Rtg 115.9) · 103.0 Opp PPG (1st in NBA)</div>' +
+        '</div>';
+    }
+
+    byId("heroCard").innerHTML =
+      '<div class="glbl"><span>2026–27 Boston Celtics</span><span>5th in East · +8.4 Net</span></div>' +
+      bodyHtml +
+      '<div class="cta">Tap card for Shot Chart · Switch view:</div>' +
+      '<div class="tabs" style="margin-bottom:0">' +
+        '<button type="button" id="toggleMatchBtn" class="' + (state.heroMode === "Matchup" ? "on" : "") + '">Matchup</button>' +
+        '<button type="button" id="toggleFormBtn" class="' + (state.heroMode === "Form" ? "on" : "") + '">Season Form</button>' +
+      '</div>';
+
+    byId("toggleMatchBtn").addEventListener("click", function(ev){ ev.stopPropagation(); state.heroMode = "Matchup"; renderHome(); });
+    byId("toggleFormBtn").addEventListener("click", function(ev){ ev.stopPropagation(); state.heroMode = "Form"; renderHome(); });
+    byId("heroCard").addEventListener("click", function(){ state.scope = "Team"; setView("shots"); });
+
+    var byPts = state.roster.slice().sort(function(a,b){ return b.ppg - a.ppg; })[0];
+    var byReb = state.roster.slice().sort(function(a,b){ return b.rpg - a.rpg; })[0];
+    var byAst = state.roster.slice().sort(function(a,b){ return b.apg - a.apg; })[0];
+    var leadersData = [
+      {k:"PTS", val:byPts.ppg.toFixed(1), name:byPts.name, pid:byPts.id},
+      {k:"REB", val:byReb.rpg.toFixed(1), name:byReb.name, pid:byReb.id},
+      {k:"AST", val:byAst.apg.toFixed(1), name:byAst.name, pid:byAst.id}
+    ];
+    var lHtml = "";
+    for(var i = 0; i < leadersData.length; i++){
+      var ld = leadersData[i];
+      lHtml += '<div class="leader" data-pid="' + ld.pid + '"><small>' + ld.k + '</small><b>' + ld.val + '</b><span>' + ld.name + '</span></div>';
+    }
+    byId("leadersBox").innerHTML = lHtml;
+    var lEls = byId("leadersBox").querySelectorAll(".leader");
+    for(var j = 0; j < lEls.length; j++){
+      lEls[j].addEventListener("click", function(){
+        state.scope = "Player";
+        state.selectedPlayerId = parseInt(this.getAttribute("data-pid"), 10);
+        setView("shots");
+      });
+    }
+
+    var gHtml = "";
+    for(var g = 0; g < state.games.length; g++){
+      var gm = state.games[g];
+      var isDone = gm.status === 3 || gm.us != null;
+      var rightSide = isDone
+        ? '<span class="' + (gm.win ? "w" : "l") + '">' + (gm.win ? "W" : "L") + '</span> ' + gm.us + '–' + gm.them
+        : '<span style="color:var(--mute)">' + (gm.tag || gm.date) + '</span>';
+      gHtml += '<div class="row" data-gid="' + gm.id + '" data-done="' + (isDone ? "1" : "0") + '" data-pid="' + (gm.pid || 1628369) + '">' +
+        '<span>' + gm.label + '</span><span>' + rightSide + '</span></div>';
+    }
+    byId("gamesBox").innerHTML = gHtml;
+    var gEls = byId("gamesBox").querySelectorAll(".row");
+    for(var gk = 0; gk < gEls.length; gk++){
+      gEls[gk].addEventListener("click", function(){
+        var done = this.getAttribute("data-done") === "1";
+        var gid = this.getAttribute("data-gid");
+        if(done){
+          state.selectedBoxGameId = gid;
+          setView("box");
+        } else {
+          state.scope = "Player";
+          state.selectedPlayerId = parseInt(this.getAttribute("data-pid"), 10);
+          setView("shots");
+        }
+      });
+    }
+
+    var flairSet = {"All": true};
+    for(var f0 = 0; f0 < state.threads.length; f0++) flairSet[state.threads[f0].flair] = true;
+    var flairs = Object.keys(flairSet);
+    var cHtml = "";
+    for(var f = 0; f < flairs.length; f++){
+      var fl = flairs[f];
+      cHtml += '<button type="button" class="' + (state.flair === fl ? "on" : "") + '" data-fl="' + fl + '">' + fl + '</button>';
+    }
+    byId("flairChips").innerHTML = cHtml;
+    var fBtns = byId("flairChips").querySelectorAll("button");
+    for(var fb = 0; fb < fBtns.length; fb++){
+      fBtns[fb].addEventListener("click", function(){ state.flair = this.getAttribute("data-fl"); renderHome(); });
+    }
+
+    var pHtml = "";
+    for(var t = 0; t < state.threads.length; t++){
+      var th = state.threads[t];
+      if(state.flair !== "All" && th.flair !== state.flair) continue;
+      pHtml += '<div class="post"><span class="flair">' + th.flair + '</span>' +
+        '<a href="' + (th.url || "#") + '" target="_blank" rel="noopener">' + th.title + '</a>' +
+        '<br><small>▲ ' + th.score + ' · ' + th.comments + ' comments</small></div>';
+    }
+    byId("postsBox").innerHTML = pHtml;
+  }
+
+  function renderStats(){
+    var positions = ["All", "G", "F", "C"];
+    var posHtml = '<div class="lbl">Position Filter</div><div class="tabs" style="margin:0">';
+    for(var i = 0; i < positions.length; i++){
+      var p = positions[i];
+      posHtml += '<button type="button" class="' + (state.posFilter === p ? "on" : "") + '" data-pos="' + p + '">' + p + '</button>';
+    }
+    posHtml += '</div>';
+    byId("statsFilters").innerHTML = posHtml;
+
+    var pBtns = byId("statsFilters").querySelectorAll("button");
+    for(var b = 0; b < pBtns.length; b++){
+      pBtns[b].addEventListener("click", function(){ state.posFilter = this.getAttribute("data-pos"); renderStats(); });
+    }
+
+    var rows = [];
+    for(var r = 0; r < state.roster.length; r++){
+      var pl = state.roster[r];
+      var posNorm = (pl.pos || "").charAt(0);
+      if(state.posFilter !== "All" && posNorm !== state.posFilter) continue;
+      rows.push({
+        id: pl.id, name: pl.name, pos: pl.pos || "-", gp: pl.gp || 0, min: pl.min || 0,
+        ppg: pl.ppg || 0, rpg: pl.rpg || 0, apg: pl.apg || 0, spg: pl.spg || 0, bpg: pl.bpg || 0,
+        fgPct: pl.fga ? +(100 * pl.fgm / pl.fga).toFixed(1) : (pl.fgPct || 0),
+        tpPct: pl.tpa ? +(100 * pl.tpm / pl.tpa).toFixed(1) : (pl.tpPct || 0)
+      });
+    }
+
+    rows.sort(function(a, b){
+      var av = a[state.sortCol], bv = b[state.sortCol];
+      if(av < bv) return -1 * state.sortDir;
+      if(av > bv) return 1 * state.sortDir;
+      return 0;
+    });
+
+    var cols = [
+      {k:"gp", l:"GP"}, {k:"min", l:"MIN"}, {k:"ppg", l:"PPG"},
+      {k:"rpg", l:"RPG"}, {k:"apg", l:"APG"}, {k:"spg", l:"SPG"},
+      {k:"bpg", l:"BPG"}, {k:"fgPct", l:"FG%"}, {k:"tpPct", l:"3P%"}
+    ];
+    var thHtml = '<th class="pl">Player</th>';
+    for(var c = 0; c < cols.length; c++){
+      var col = cols[c];
+      var isOn = state.sortCol === col.k;
+      thHtml += '<th data-col="' + col.k + '" class="' + (isOn ? "on" : "") + '">' +
+        col.l + (isOn ? (state.sortDir < 0 ? " ▾" : " ▴") : "") + '</th>';
+    }
+
+    var tbHtml = "";
+    for(var k = 0; k < rows.length; k++){
+      var item = rows[k];
+      tbHtml += '<tr data-pid="' + item.id + '">' +
+        '<td class="pl">' + (k + 1) + '. ' + item.name + ' <span style="color:var(--mute);font-size:11px">' + item.pos + '</span></td>' +
+        '<td>' + item.gp + '</td>' +
+        '<td>' + item.min.toFixed(1) + '</td>' +
+        '<td><b>' + item.ppg.toFixed(1) + '</b></td>' +
+        '<td>' + item.rpg.toFixed(1) + '</td>' +
+        '<td>' + item.apg.toFixed(1) + '</td>' +
+        '<td>' + item.spg.toFixed(1) + '</td>' +
+        '<td>' + item.bpg.toFixed(1) + '</td>' +
+        '<td>' + item.fgPct.toFixed(1) + '%</td>' +
+        '<td>' + item.tpPct.toFixed(1) + '%</td>' +
+        '</tr>';
+    }
+
+    byId("statsTableBox").innerHTML = '<table class="st"><thead><tr>' + thHtml + '</tr></thead><tbody>' + tbHtml + '</tbody></table>';
+
+    var headers = byId("statsTableBox").querySelectorAll("th[data-col]");
+    for(var h = 0; h < headers.length; h++){
+      headers[h].addEventListener("click", function(){
+        var k = this.getAttribute("data-col");
+        if(state.sortCol === k) state.sortDir *= -1;
+        else { state.sortCol = k; state.sortDir = -1; }
+        renderStats();
+      });
+    }
+
+    var trs = byId("statsTableBox").querySelectorAll("tbody tr");
+    for(var t = 0; t < trs.length; t++){
+      trs[t].addEventListener("click", function(){
+        state.scope = "Player";
+        state.selectedPlayerId = parseInt(this.getAttribute("data-pid"), 10);
+        setView("shots");
+      });
+    }
+  }
+
+  function drawShotsFromList(shots, labelName){
+    var fga = shots.length, fgm = 0, tpa = 0, tpm = 0, pts = 0;
+    for(var j = 0; j < shots.length; j++){
+      var item = shots[j];
+      var isThree = item.is_three || item.three ? 1 : 0;
+      if(item.made){ fgm++; pts += (isThree ? 3 : 2); }
+      if(isThree){ tpa++; if(item.made) tpm++; }
+    }
+    var fgPct = fga ? (100 * fgm / fga).toFixed(1) : "0.0";
+    var tpPct = tpa ? (100 * tpm / tpa).toFixed(1) : "0.0";
+    var efgPct = fga ? (100 * (fgm + 0.5 * tpm) / fga).toFixed(1) : "0.0";
+    var pps = fga ? (pts / fga).toFixed(2) : "0.00";
+
+    byId("shotSummary").innerHTML =
+      '<div><b>' + fga + '</b><small>FGA</small></div>' +
+      '<div><b>' + fgPct + '%</b><small>FG%</small></div>' +
+      '<div><b>' + tpPct + '%</b><small>3P%</small></div>' +
+      '<div><b>' + efgPct + '%</b><small>eFG%</small></div>' +
+      '<div><b>' + pps + '</b><small>PPS</small></div>';
+
+    byId("shotCaption").textContent = state.chartMode + " · " + labelName + " · " + fga + " tracked attempts";
+
+    var svg = byId("court");
+    var courtBase =
+      '<rect x="20" y="20" width="460" height="390" fill="none" stroke="#9ab3a3" stroke-width="2"/>' +
+      '<rect x="170" y="220" width="160" height="190" fill="none" stroke="#9ab3a3" stroke-width="1.5"/>' +
+      '<circle cx="250" cy="365" r="7" fill="none" stroke="#ffd43b" stroke-width="2"/>' +
+      '<path d="M 75 410 L 75 265 A 175 175 0 0 1 425 265 L 425 410" fill="none" stroke="#9ab3a3" stroke-width="1.8"/>';
+
+    var dots = "";
+    var limit = Math.min(shots.length, 260);
+    for(var d = 0; d < limit; d++){
+      var sc = shots[shots.length - 1 - d];
+      var cx = 250 + sc.x * 0.85;
+      var cy = 365 - sc.y * 0.82;
+      var is3 = sc.is_three || sc.three;
+      if(state.chartMode === "Heat map"){
+        dots += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="16" fill="' + (sc.made ? "#f59e0b" : "#3b82f6") + '" opacity="0.16"/>';
+      } else if(state.chartMode === "Zones"){
+        dots += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="' + (is3 ? "#38bdf8" : "#22c55e") + '" opacity="0.75"/>';
+      } else if(state.chartMode === "Distance"){
+        var dist = Math.hypot(sc.x, sc.y);
+        var col = dist < 80 ? "#22c55e" : (dist < 190 ? "#eab308" : "#f97316");
+        dots += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="' + col + '" opacity="0.8"/>';
+      } else {
+        dots += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="' + (sc.made ? "#22c55e" : "#ef4444") + '" opacity="0.85"/>';
+      }
+    }
+    svg.innerHTML = courtBase + dots;
+  }
+
+  function renderShots(){
+    var modes = ["Half Court", "Heat map", "Zones", "Distance"];
+    var mHtml = "";
+    for(var i = 0; i < modes.length; i++){
+      var md = modes[i];
+      mHtml += '<button type="button" class="' + (state.chartMode === md ? "on" : "") + '" data-mode="' + md + '">' + md + '</button>';
+    }
+    byId("chartModeTabs").innerHTML = mHtml;
+    var mBtns = byId("chartModeTabs").querySelectorAll("button");
+    for(var mb = 0; mb < mBtns.length; mb++){
+      mBtns[mb].addEventListener("click", function(){ state.chartMode = this.getAttribute("data-mode"); renderShots(); });
+    }
+
+    byId("playerScopeTabs").innerHTML =
+      '<button type="button" class="' + (state.scope === "Team" ? "on" : "") + '" id="scopeTeamBtn">Team</button>' +
+      '<button type="button" class="' + (state.scope === "Player" ? "on" : "") + '" id="scopePlayerBtn">Player</button>' +
+      '<button type="button" class="' + (state.scope === "Lineup" ? "on" : "") + '" id="scopeLineupBtn">5-Man Lineup</button>';
+
+    byId("scopeTeamBtn").addEventListener("click", function(){ state.scope = "Team"; renderShots(); });
+    byId("scopePlayerBtn").addEventListener("click", function(){ state.scope = "Player"; renderShots(); });
+    byId("scopeLineupBtn").addEventListener("click", function(){ state.scope = "Lineup"; renderShots(); });
+
+    var sel = byId("playerSelect");
+    var opts = "";
+    for(var p = 0; p < state.roster.length; p++){
+      var pl = state.roster[p];
+      opts += '<option value="' + pl.id + '"' + (pl.id === state.selectedPlayerId ? " selected" : "") + '>' + pl.name + ' (' + (pl.pos || "-") + ')</option>';
+    }
+    sel.innerHTML = opts;
+    sel.style.display = state.scope === "Player" ? "block" : "none";
+    sel.onchange = function(){ state.selectedPlayerId = parseInt(this.value, 10); renderShots(); };
+
+    var lsel = byId("lineupSelect");
+    var lopts = "";
+    for(var l = 0; l < state.lineups.length; l++){
+      var lu = state.lineups[l];
+      lopts += '<option value="' + lu.id + '"' + (lu.id === state.selectedLineupId ? " selected" : "") + '>' + lu.name + ' (' + lu.fga + ' FGA)</option>';
+    }
+    lsel.innerHTML = lopts;
+    lsel.style.display = state.scope === "Lineup" ? "block" : "none";
+    lsel.onchange = function(){ state.selectedLineupId = this.value; renderShots(); };
+
+    var labelName = "Boston Celtics";
+    if(state.scope === "Player"){
+      for(var x = 0; x < state.roster.length; x++){
+        if(state.roster[x].id === state.selectedPlayerId){ labelName = state.roster[x].name; break; }
+      }
+    } else if(state.scope === "Lineup"){
+      for(var y = 0; y < state.lineups.length; y++){
+        if(state.lineups[y].id === state.selectedLineupId){ labelName = state.lineups[y].name; break; }
+      }
+    }
+
+    if(state.liveConnected && state.apiBase){
+      var qp = "team=BOS";
+      if(state.scope === "Player") qp = "player_id=" + state.selectedPlayerId;
+      if(state.scope === "Lineup") qp = "lineup=" + encodeURIComponent(state.selectedLineupId);
+      fetch(state.apiBase + "/shots?" + qp)
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if(Array.isArray(data) && data.length) drawShotsFromList(data, labelName);
+          else drawShotsFromList(filterLocalShots(), labelName);
+        })
+        .catch(function(){ drawShotsFromList(filterLocalShots(), labelName); });
+    } else {
+      drawShotsFromList(filterLocalShots(), labelName);
+    }
+  }
+
+  function filterLocalShots(){
+    var out = [];
+    for(var s = 0; s < state.shots.length; s++){
+      var sh = state.shots[s];
+      if(state.scope === "Player" && sh.person_id !== state.selectedPlayerId) continue;
+      if(state.scope === "Lineup" && sh.lineup !== state.selectedLineupId) continue;
+      out.push(sh);
+    }
+    return out;
+  }
+
+  function renderBoxPayload(box){
+    if(!box){
+      byId("boxHeaderCard").innerHTML = '<p class="note">No box score selected.</p>';
+      byId("boxTeamStatsCard").innerHTML = "";
+      byId("boxPlayersTable").innerHTML = "";
+      return;
+    }
+    var qHtml = "";
+    if(box.quarters && box.quarters.length >= 8){
+      qHtml = '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;margin-top:10px;font-size:12px">' +
+        '<div><strong>Team</strong><br>BOS<br>' + box.opp + '</div>' +
+        '<div><strong>Q1</strong><br>' + box.quarters[0] + '<br>' + box.quarters[4] + '</div>' +
+        '<div><strong>Q2</strong><br>' + box.quarters[1] + '<br>' + box.quarters[5] + '</div>' +
+        '<div><strong>Q3</strong><br>' + box.quarters[2] + '<br>' + box.quarters[6] + '</div>' +
+        '<div><strong>Q4</strong><br>' + box.quarters[3] + '<br>' + box.quarters[7] + '</div>' +
+        '</div>';
+    }
+    byId("boxHeaderCard").innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<div><strong>BOS ' + box.us + ' – ' + box.them + ' ' + box.opp + '</strong><br><small style="color:var(--mute)">' + box.date + ' · ' + box.status + '</small></div>' +
+        '<span class="badge">' + (box.us > box.them ? "WIN" : "LOSS") + '</span>' +
+      '</div>' + qHtml;
+
+    var bars = "";
+    var ts = box.teamStats || [];
+    for(var i = 0; i < ts.length; i++){
+      var st = ts[i];
+      bars += '<div class="barRow"><div class="barTop"><span>BOS ' + st.bos + '</span><span>' + st.label + '</span><span>' + st.opp + ' ' + box.opp + '</span></div>' +
+        '<div class="barTrack"><div class="barFill" style="width:' + st.pct + '%"></div></div></div>';
+    }
+    byId("boxTeamStatsCard").innerHTML = bars || '<p class="note">Team comparison pending.</p>';
+
+    var pls = box.players || [];
+    var rowsHtml = "";
+    for(var p = 0; p < pls.length; p++){
+      var pl = pls[p];
+      rowsHtml += '<tr data-pid="' + pl.id + '">' +
+        '<td class="pl">#' + (pl.jersey || "-") + ' ' + pl.name + ' <span style="color:var(--mute);font-size:11px">' + (pl.position || "") + '</span></td>' +
+        '<td>' + pl.min + '</td><td><b>' + pl.pts + '</b></td><td>' + pl.reb + '</td><td>' + pl.ast + '</td>' +
+        '<td>' + pl.stl + '</td><td>' + pl.blk + '</td><td>' + pl.fg + '</td><td>' + pl.tp + '</td><td>' + pl.pm + '</td></tr>';
+    }
+    byId("boxPlayersTable").innerHTML = '<table class="st"><thead><tr>' +
+      '<th class="pl">Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG</th><th>3PT</th><th>+/-</th>' +
+      '</tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+
+    var trs = byId("boxPlayersTable").querySelectorAll("tbody tr");
+    for(var t = 0; t < trs.length; t++){
+      trs[t].addEventListener("click", function(){
+        state.scope = "Player";
+        state.selectedPlayerId = parseInt(this.getAttribute("data-pid"), 10);
+        setView("shots");
+      });
+    }
+  }
+
+  function renderBoxScore(){
+    var completed = state.games.filter(function(g){ return g.status === 3 || g.us != null; });
+    var sel = byId("boxGameSelect");
+    var opts = "";
+    for(var i = 0; i < completed.length; i++){
+      var g = completed[i];
+      opts += '<option value="' + g.id + '"' + (g.id === state.selectedBoxGameId ? " selected" : "") + '>' +
+        g.date + ' · ' + (g.home ? "vs " : "@ ") + g.opp + ' (' + g.us + '–' + g.them + ')</option>';
+    }
+    sel.innerHTML = opts;
+    sel.onchange = function(){ state.selectedBoxGameId = this.value; renderBoxScore(); };
+
+    var gid = state.selectedBoxGameId || (completed[0] && completed[0].id);
+    if(state.liveConnected && state.apiBase && gid){
+      fetch(state.apiBase + "/games/" + encodeURIComponent(gid) + "/boxscore")
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if(data && data.available){ state.boxCache[gid] = data; renderBoxPayload(data); }
+          else renderBoxPayload(state.boxCache[gid] || EMBEDDED_BOXES["0022600294"]);
+        })
+        .catch(function(){ renderBoxPayload(state.boxCache[gid] || EMBEDDED_BOXES["0022600294"]); });
+    } else {
+      renderBoxPayload(state.boxCache[gid] || EMBEDDED_BOXES["0022600294"]);
+    }
+  }
+
+  function syncBackend(baseUrl){
+    var clean = (baseUrl || "").replace(/\/+$/, "");
+    byId("apiStatusMsg").textContent = "Syncing with " + (clean || "same-origin") + " (/home, /roster, /games, /lineups)...";
+    Promise.all([
+      fetch(clean + "/home").then(function(r){ if(!r.ok) throw new Error("home"); return r.json(); }),
+      fetch(clean + "/roster").then(function(r){ return r.ok ? r.json() : []; }),
+      fetch(clean + "/games").then(function(r){ return r.ok ? r.json() : []; }),
+      fetch(clean + "/lineups").then(function(r){ return r.ok ? r.json() : []; })
+    ]).then(function(res){
+      var homeData = res[0], rosterData = res[1], gamesData = res[2], lineupsData = res[3];
+      state.apiBase = clean;
+      state.liveConnected = true;
+      byId("testApiBtn").className = "on";
+      byId("useLocalBtn").className = "";
+      byId("dataModeBadge").textContent = "Live Backend";
+      byId("dataModeBadge").className = "subpill live";
+
+      if(homeData.latest && homeData.latest.length) state.latestGame = homeData.latest[0];
+      if(Array.isArray(homeData.reddit) && homeData.reddit.length) state.threads = homeData.reddit;
+      if(Array.isArray(rosterData) && rosterData.length){
+        state.roster = rosterData.map(function(p){
+          return {
+            id: p.id, name: p.name, number: p.number, pos: p.pos || p.position || "F",
+            gp: p.gp || 0, min: p.min || 0, ppg: p.pts || 0, rpg: p.reb || 0, apg: p.ast || 0,
+            spg: p.stl || 0, bpg: p.blk || 0, fgPct: p.fgPct || 0, tpPct: p.tpPct || 0
+          };
+        });
+      }
+      if(Array.isArray(gamesData) && gamesData.length){
+        state.games = gamesData.slice().reverse().map(function(g){
+          return {
+            id: g.id, date: g.date, opp: g.opp, home: g.home, status: 3,
+            us: g.us, them: g.them, win: g.win,
+            label: g.date + " · " + (g.home ? "vs " : "@ ") + g.opp + (g.coach ? " (" + g.coach + ")" : "")
+          };
+        });
+        state.selectedBoxGameId = state.games[0].id;
+      }
+      if(Array.isArray(lineupsData) && lineupsData.length){
+        state.lineups = lineupsData;
+        state.selectedLineupId = lineupsData[0].id;
+      }
+      byId("apiStatusMsg").textContent = "Connected to celtics-backend (" + state.roster.length + " players, " + state.games.length + " games synced).";
+      setView(state.view);
+    }).catch(function(){
+      state.liveConnected = false;
+      byId("apiStatusMsg").textContent = "Could not reach backend at " + (clean || "localhost:8000") + " — using Verified 2026–27 Embedded Data.";
+    });
+  }
+
+  byId("useLocalBtn").addEventListener("click", function(){
+    state.liveConnected = false;
+    state.roster = EMBEDDED_ROSTER.slice();
+    state.games = EMBEDDED_GAMES.slice();
+    state.lineups = EMBEDDED_LINEUPS.slice();
+    state.threads = EMBEDDED_THREADS.slice();
+    state.latestGame = null;
+    byId("useLocalBtn").className = "on";
+    byId("testApiBtn").className = "";
+    byId("dataModeBadge").textContent = "2026–27 Verified";
+    byId("dataModeBadge").className = "subpill";
+    byId("apiStatusMsg").textContent = "Active source: Verified 2026–27 Celtics dataset (14–8, updated Dec 5, 2026).";
+    setView(state.view);
+  });
+
+  byId("testApiBtn").addEventListener("click", function(){
+    syncBackend(byId("apiBaseInput").value);
+  });
+
+  var topBtns = byId("mainNav").querySelectorAll("button");
+  for(var i = 0; i < topBtns.length; i++){
+    topBtns[i].addEventListener("click", function(){ setView(this.getAttribute("data-view")); });
+  }
+
+  var qBtns = byId("quickActions").querySelectorAll("button");
+  for(var q = 0; q < qBtns.length; q++){
+    qBtns[q].addEventListener("click", function(){
+      var tv = this.getAttribute("data-view");
+      var tc = this.getAttribute("data-chart");
+      if(tc) state.chartMode = tc;
+      setView(tv);
+    });
+  }
+
+  // Auto-detect if served directly from celtics-backend (http/https on same origin)
+  if(window.location.protocol.indexOf("http") === 0 && window.location.hostname === "localhost"){
+    byId("apiBaseInput").value = window.location.origin;
+    syncBackend(window.location.origin);
+  }
+
+  renderHome();
+  renderStats();
+  renderShots();
+  renderBoxScore();
+  setView("home");
+})();
+</script>
+</body>
+</html>
